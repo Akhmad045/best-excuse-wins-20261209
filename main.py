@@ -83,6 +83,34 @@ ENTRY = (
     "email' and I have been in a meeting about it since."
 )
 
+# The 11 drafted variants that were NOT picked (V2-V12 in the header).
+# The self-test asserts the submitted line is none of them: a guard
+# against accidentally submitting a rejected draft.
+NON_PICKED = (
+    "My laptop died at 11:58, and the repair shop quoted me a "
+    "deadline of next Tuesday.",
+    "I emailed it at 11:59, but the attachment was a photo of my "
+    "lunch, and honestly the lunch looked great.",
+    "The file was done; my Wi-Fi just spent the morning negotiating "
+    "with the router like a divorce.",
+    "I was on time, but my laptop opened 47 tabs of research and I "
+    "had to read all of them first.",
+    "My manager asked for it Friday; I delivered it Friday - just "
+    "the Friday after next, technically.",
+    "The Wi-Fi went down at 11:58, came back at 12:03, and spent the "
+    "gap judging my life choices.",
+    "I did the work in my head on the train, and my head has "
+    "excellent handwriting but no email access.",
+    "I was five minutes early, but the lift stopped on every floor "
+    "to introduce me to people I now owe favours.",
+    "I completed it at midnight, then slept on it, and my dreams "
+    "filed a change request.",
+    "I sent it to the printer by mistake, and the printer has been "
+    "holding it hostage for a ransom of one ream.",
+    "I finished the report, then my cat walked across the keyboard "
+    "and submitted my resignation instead.",
+)
+
 MAX_CHARS = 140
 
 
@@ -110,6 +138,10 @@ def self_test(dest: str) -> int:
         errors.append("output is not a single sentence")
     if "deadline" not in text.lower():
         errors.append("output is not about a missed deadline")
+    # The picked line must be the picked line: it must not match any
+    # of the 11 drafted variants that were rejected in the comparison.
+    if text in NON_PICKED:
+        errors.append("output matches a rejected draft variant")
     if errors:
         print("SELF-TEST FAILED:")
         for e in errors:
